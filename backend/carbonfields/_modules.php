@@ -50,6 +50,29 @@ Container::make('post_meta', 'Module')
                         Field::make('text', 'info_3', 'Box 3 (Rolle, z. B. Role: Camera)')->set_required(),
                     ])
             ])
+            // -> overview_photo_projects
+            ->add_fields('overview_photo_projects', 'Übersicht Fotoprojekte', [
+                Field::make('text', 'title', 'Vertikaler Seitentitel')
+                    ->set_default_value('PHOTO')
+                    ->set_required(),
+                Field::make('complex', 'projects', 'Fotoprojekte')
+                    ->set_layout('tabbed-horizontal')
+                    ->add_fields([
+                        Field::make('association', 'project', 'Verknüpftes Projekt (für den Link)')
+                            ->set_max(1)
+                            ->set_types([
+                                [
+                                    'type' => 'post',
+                                    'post_type' => 'project',
+                                ]
+                            ]),
+                        Field::make('image', 'image_left', 'Linkes Foto (Hochformat)')->set_required(),
+                        Field::make('text', 'caption_left', 'Beschriftung links (z. B. Portrait Sophie)')->set_required(),
+                        Field::make('image', 'image_right', 'Rechtes Foto (Querformat)')->set_required(),
+                        Field::make('text', 'caption_right', 'Beschriftung rechts (z. B. Role: Photographer)')->set_required(),
+                    ])
+                    ->set_header_template('<%- caption_left || "Fotoprojekt" %>')
+            ])
             // todo: add new modules here
             // -> SETTINGS
             ->set_layout('tabbed-vertical')
@@ -77,6 +100,18 @@ function render_modules (): void {
                 if (!empty($module['projects'])) {
                     foreach ($module['projects'] as &$project) {
                         $project['image'] = get_media_by_id($project['image']);
+                        $project['permalink'] = !empty($project['project'][0]['id'])
+                            ? get_permalink($project['project'][0]['id'])
+                            : '#';
+                    }
+                    unset($project);
+                }
+                break;
+            case 'overview_photo_projects':
+                if (!empty($module['projects'])) {
+                    foreach ($module['projects'] as &$project) {
+                        $project['image_left'] = get_media_by_id($project['image_left']);
+                        $project['image_right'] = get_media_by_id($project['image_right']);
                         $project['permalink'] = !empty($project['project'][0]['id'])
                             ? get_permalink($project['project'][0]['id'])
                             : '#';
