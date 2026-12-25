@@ -589,7 +589,25 @@ body {
             }
         }
 
-        .slider-next {
+.slider-prev {
+            position: absolute;
+            left: var(--gap-around);
+            top: 45%;
+            transform: translateY(-50%);
+            background: transparent;
+            border: none;
+            color: var(--color-blue);
+            cursor: pointer;
+            z-index: 10;
+            padding: 10px;
+            transition: transform 0.2s ease;
+
+            &:hover {
+                transform: translateY(-50%) translateX(-6px);
+            }
+        }
+
+.slider-next {
             position: absolute;
             right: var(--gap-around);
             top: 45%;
@@ -608,7 +626,6 @@ body {
         }
     }
 }
-
 @keyframes marquee-scroll {
     0% {
         transform: translate3d(0, 0, 0);

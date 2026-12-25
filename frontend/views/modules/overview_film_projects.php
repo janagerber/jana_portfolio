@@ -39,6 +39,12 @@ js_log($data);
                 </article>
             <?php endforeach; ?>
 
+            <button type="button" class="slider-prev" aria-label="Vorheriges Filmprojekt">
+                <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M54 32H12M12 32L30 14M12 32L30 50" stroke="currentColor" stroke-width="5" stroke-linecap="square"/>
+                </svg>
+            </button>
+
             <button type="button" class="slider-next" aria-label="Nächstes Filmprojekt">
                 <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M10 32H52M52 32L34 14M52 32L34 50" stroke="currentColor" stroke-width="5" stroke-linecap="square"/>
