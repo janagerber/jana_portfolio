@@ -15,8 +15,8 @@ Container::make('post_meta', 'Module')
             // -> hero_default
             ->add_fields('hero_default', 'Hero Standard', [
                 Field::make('text', 'title', 'Titel')->set_required(),
-                Field::make('textarea', 'intro_text', 'Intro Text')->set_required(),
-                Field::make('image', 'image', 'Hintergrundbild')->set_required(),
+                Field::make('textarea', 'intro_text', 'Intro Text'),
+                Field::make('image', 'image', 'Hintergrundbild'),
             ])
             // -> plot_navigation
             ->add_fields('plot_navigation', 'Plot Navigation', [
@@ -111,6 +111,21 @@ Container::make('post_meta', 'Module')
                 Field::make('text', 'title', 'Titel / Barrierefreiheit (optional)')
                     ->set_default_value('Bewerbungsvideo'),
             ])
+            // -> contact_form (Outro 2/2 – Fragezeichen-Kontaktformular)
+            ->add_fields('contact_form', 'Kontaktformular (Outro)', [
+                Field::make('text', 'side_title', 'Vertikaler Seitentitel')
+                    ->set_default_value('CONTACT'),
+                Field::make('text', 'form_shortcode', 'Contact Form 7 Shortcode')
+                    ->set_help_text('Den Shortcode aus Contact Form 7 hier einfügen, z. B. [contact-form-7 id="123" title="Kontakt"]')
+                    ->set_required(true),
+            ])
+            // -> text_content (Fließtext für Impressum, Datenschutz etc.)
+            ->add_fields('text_content', 'Fließtext (Impressum / Datenschutz)', [
+                Field::make('text', 'side_title', 'Vertikaler Seitentitel (optional)')
+                    ->set_help_text('Z. B. LEGAL oder INFO – leer lassen, wenn keiner angezeigt werden soll.'),
+                Field::make('rich_text', 'content', 'Textinhalt')
+                    ->set_required(true),
+            ])
             // todo: add new modules here
             // -> SETTINGS
             ->set_layout('tabbed-vertical')
@@ -129,7 +144,9 @@ function render_modules (): void {
                 $module['image'] = get_media_by_id($module['image']);
                 break;
             case 'hero_default':
-                $module['image'] = get_media_by_id($module['image']);
+                $module['image'] = !empty($module['image'])
+                    ? get_media_by_id($module['image'])
+                    : null;
                 break;
             case 'plot_navigation':
                 // Keine Bildverarbeitung nötig
@@ -172,6 +189,12 @@ function render_modules (): void {
                 break;
             case 'video_embed':
                 // Keine Bildverarbeitung nötig – YouTube-ID wird im Template extrahiert
+                break;
+            case 'contact_form':
+                // Shortcode wird direkt im Template gerendert
+                break;
+            case 'text_content':
+                // Keine Bildverarbeitung nötig – Rich-Text wird direkt im Template ausgegeben
                 break;
             // todo: add data modifications for modules here as a new case
         }
