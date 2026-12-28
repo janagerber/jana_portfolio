@@ -73,6 +73,44 @@ Container::make('post_meta', 'Module')
                     ])
                     ->set_header_template('<%- caption_left || "Fotoprojekt" %>')
             ])
+            // -> overview_graphic_projects
+            ->add_fields('overview_graphic_projects', 'Übersicht Grafikprojekte', [
+                Field::make('text', 'side_title', 'Seitlicher Titel')
+                    ->set_default_value('GRAPHIC'),
+                Field::make('complex', 'projects', 'Grafikprojekte')
+                    ->set_layout('tabbed-horizontal')
+                    ->add_fields([
+                        Field::make('image', 'image', 'Vorschaubild')
+                            ->set_value_type('id')
+                            ->set_required(true),
+                        Field::make('text', 'title', 'Titel / Alt-Text'),
+                        Field::make('association', 'linked_project', 'Verknüpftes Projekt (Unterseite)')
+                            ->set_types([
+                                [
+                                    'type'      => 'post',
+                                    'post_type' => 'project',
+                                ]
+                            ])
+                            ->set_max(1),
+                    ])
+            ])
+            // -> about_badge (ABOUT ME Sektion auf Director's Note)
+            ->add_fields('about_badge', 'About Me (Ausweis)', [
+                Field::make('text', 'side_title', 'Vertikaler Seitentitel')
+                    ->set_default_value('ABOUT ME'),
+                Field::make('image', 'image', 'Portraitfoto im Ausweis')
+                    ->set_required(true),
+                Field::make('rich_text', 'text', 'Beschreibungstext (rechts)')
+                    ->set_required(true),
+            ])
+            // -> video_embed (Bewerbungsvideo – Director's Note 3/3)
+            ->add_fields('video_embed', 'Bewerbungsvideo (YouTube)', [
+                Field::make('text', 'youtube_url', 'YouTube Link')
+                    ->set_help_text('Einfach den normalen YouTube-Link einfügen (z. B. https://www.youtube.com/watch?v=... oder https://youtu.be/...).')
+                    ->set_required(true),
+                Field::make('text', 'title', 'Titel / Barrierefreiheit (optional)')
+                    ->set_default_value('Bewerbungsvideo'),
+            ])
             // todo: add new modules here
             // -> SETTINGS
             ->set_layout('tabbed-vertical')
@@ -118,6 +156,22 @@ function render_modules (): void {
                     }
                     unset($project);
                 }
+                break;
+            case 'overview_graphic_projects':
+                if (!empty($module['projects'])) {
+                    foreach ($module['projects'] as &$project) {
+                        $project['permalink'] = !empty($project['linked_project'][0]['id'])
+                            ? get_permalink($project['linked_project'][0]['id'])
+                            : '';
+                    }
+                    unset($project);
+                }
+                break;
+            case 'about_badge':
+                $module['image'] = get_media_by_id($module['image']);
+                break;
+            case 'video_embed':
+                // Keine Bildverarbeitung nötig – YouTube-ID wird im Template extrahiert
                 break;
             // todo: add data modifications for modules here as a new case
         }

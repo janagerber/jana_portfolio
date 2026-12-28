@@ -25,13 +25,8 @@ Container::make('post_meta', 'Projekt')
         Field::make('rich_text', 'project_plot_text', 'Plot Beschreibungstext (rechts)')
             ->set_required(true),
 
-        // 4. Director's Note / Galerie Sektion (Grüner Bereich unten)
-        Field::make('image', 'project_gallery_image_1', 'Galerie Bild 1 (links oben)')
-            ->set_required(true),
-
-        Field::make('image', 'project_gallery_image_2', 'Galerie Bild 2 (links unten)')
-            ->set_required(true),
-
-        Field::make('image', 'project_gallery_image_3', 'Galerie Bild 3 (rechts hochkant)')
-            ->set_required(true),
+        // 4. Galerie Sektion (Swiper – beliebig viele Bilder)
+        Field::make('media_gallery', 'project_gallery', 'Galerie Bilder (Swiper)')
+            ->set_type(['image'])
+            ->set_help_text('Beliebig viele Bilder auswählen und per Drag & Drop sortieren.'),
     ]);
